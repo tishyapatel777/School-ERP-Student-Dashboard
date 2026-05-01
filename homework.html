@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Admin Dashboard - Session</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Dreams Technologies">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/img/favicon.png">
+
+    <!-- Apple Icon -->
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+
+    <!-- Theme Config Js -->
+    <script src="assets/js/theme-script.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    <!-- Datetimepicker CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-datetimepicker.min.css">
+
+    <!-- Daterangepikcer CSS -->
+    <link rel="stylesheet" href="assets/plugins/daterangepicker/daterangepicker.css">
+
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/plugins/fontawesome/css/all.min.css">
+
+    <!-- Tabler Icon CSS -->
+    <link rel="stylesheet" href="assets/plugins/tabler-icons/tabler-icons.min.css">
+
+    <!-- Simplebar CSS -->
+    <link rel="stylesheet" href="assets/plugins/simplebar/simplebar.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" id="app-style">
+
+
+    <style>
+        /* Custom Styling to match the image */
+        
+        .modal-header-custom {
+            background-color: #345464;
+            /* Dark Teal from image */
+            color: white;
+            padding: 10px 15px;
+        }
+        
+        .helper-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        .word-limit-hint {
+            color: red;
+            font-size: 0.75rem;
+            display: block;
+        }
+        /* Mocking the WYSIWYG Editor border */
+        
+        .editor-placeholder {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            min-height: 200px;
+            background-color: #fff;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Begin Wrapper -->
+    <div class="main-wrapper">
+
+        <!-- Topbar Start -->
+        <header class="navbar-header">
+            <div class="page-container topbar-menu">
+                <div class="d-flex align-items-center gap-2">
+
+                    <!-- Logo -->
+                    <a href="index.html" class="logo">
+
+                        <!-- Logo Normal -->
+                        <span class="logo-light">
+                            <span class="logo-lg"><img src="assets/img/logo.svg" alt="logo"></span>
+                        <span class="logo-sm"><img src="assets/img/logo-small.svg" alt="small logo"></span>
+                        </span>
+
+                        <!-- Logo Dark -->
+                        <span class="logo-dark">
+                            <span class="logo-lg"><img src="assets/img/logo-white.svg" alt="dark logo"></span>
+                        </span>
+                    </a>
+
+                    <!-- Sidebar Mobile Button -->
+                    <a id="mobile_btn" class="mobile-btn" href="#sidebar">
+                        <i class="ti ti-menu-deep fs-24"></i>
+                    </a>
+
+                    <button class="sidenav-toggle-btn btn border-0 p-0 active" id="toggle_btn2"> 
+                        <i class="ti ti-arrow-right"></i>
+                    </button>
+
+                    <!-- Search -->
+                    <div class="me-auto d-flex align-items-center header-search d-lg-flex d-none">
+                        <!-- Search -->
+                        <div class="input-icon-start position-relative me-2">
+                            <span class="input-icon-addon">
+                                <i class="ti ti-search"></i>
+                            </span>
+                            <input type="text" class="form-control shadow-sm" placeholder="Search By Student Name, Roll Number, Enroll Number, National Id, Local Id Etc." style="width: 500px;">
+                            <!-- <span class="input-icon-addon text-dark shadow fs-18 d-inline-flex p-0 header-search-icon"><i class="ti ti-command"></i></span> -->
+                        </div>
+                        <!-- /Search -->
+                    </div>
+
+                </div>
+
+                <div class="d-flex align-items-center">
+
+                    <!-- Search for Mobile -->
+                    <div class="header-item d-flex d-lg-none me-2">
+                        <button class="topbar-link btn btn-icon" data-bs-toggle="modal" data-bs-target="#searchModal" type="button">
+                            <i class="ti ti-search fs-16"></i>
+                        </button>
+                    </div>
+
+
+
+                    <!-- Calendar -->
+                    <div class="header-item">
+                        <div class="dropdown me-2">
+                            <a href="calendar.html" class="btn topbar-link"><i class="ti ti-calendar-due"></i></a>
+                        </div>
+                    </div>
+
+
+                    <!-- Light/Dark Mode Button -->
+                    <div class="header-item d-none d-sm-flex me-2">
+                        <button class="topbar-link btn btn-icon topbar-link" id="light-dark-mode" type="button">
+                            <i class="ti ti-moon fs-16"></i>
+                        </button>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="header-item">
+                        <div class="dropdown me-2">
+                            <a href="#" class="btn topbar-link"><i class="ti ti-language"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Notification -->
+                    <div class="header-item">
+                        <div class="dropdown me-2">
+
+                            <button class="topbar-link btn btn-icon topbar-link dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown" data-bs-offset="0,24" type="button" aria-haspopup="false" aria-expanded="false">
+								<i class="ti ti-bell-check fs-16 animate-ring"></i>
+								<span class="notification-badge"></span>
+							</button>
+
+                            <div class="dropdown-menu p-0 dropdown-menu-end dropdown-menu-lg" style="min-height: 300px;">
+
+                                <div class="p-2 border-bottom">
+                                    <div class="row align-items-center">
+                                        <div class="col">
+                                            <h6 class="m-0 fs-16 fw-semibold"> Notifications</h6>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Notification Body -->
+                                <div class="notification-body position-relative z-2 rounded-0" data-simplebar>
+
+                                    <!-- Item-->
+                                    <div class="dropdown-item notification-item py-3 text-wrap border-bottom" id="notification-1">
+                                        <div class="d-flex">
+                                            <div class="me-2 position-relative flex-shrink-0">
+                                                <img src="assets/img/doctors/doctor-01.jpg" class="avatar-md rounded-circle" alt="">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-medium text-dark">Dr. Smith</p>
+                                                <p class="mb-1 text-wrap">
+                                                    updated the <span class="fw-medium text-dark">surgery</span> schedule.
+                                                </p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fs-12"><i class="ti ti-clock me-1"></i>4 min ago</span>
+                                                    <div class="notification-action d-flex align-items-center float-end gap-2">
+                                                        <a href="javascript:void(0);" class="notification-read rounded-circle bg-danger" data-bs-toggle="tooltip" title="" data-bs-original-title="Make as Read" aria-label="Make as Read"></a>
+                                                        <button class="btn rounded-circle p-0" data-dismissible="#notification-1">
+															<i class="ti ti-x"></i>
+														</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item-->
+                                    <div class="dropdown-item notification-item py-3 text-wrap border-bottom" id="notification-2">
+                                        <div class="d-flex">
+                                            <div class="me-2 position-relative flex-shrink-0">
+                                                <img src="assets/img/doctors/doctor-06.jpg" class="avatar-md rounded-circle" alt="">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-medium text-dark">Dr. Patel</p>
+                                                <p class="mb-1 text-wrap">
+                                                    completed a <span class="fw-medium text-dark">follow-up</span> report for patient <span class="fw-medium text-dark">Emily</span>.
+                                                </p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fs-12"><i class="ti ti-clock me-1"></i>8 min ago</span>
+                                                    <div class="notification-action d-flex align-items-center float-end gap-2">
+                                                        <a href="javascript:void(0);" class="notification-read rounded-circle bg-danger" data-bs-toggle="tooltip" title="" data-bs-original-title="Make as Read" aria-label="Make as Read"></a>
+                                                        <button class="btn rounded-circle p-0" data-dismissible="#notification-2">
+															<i class="ti ti-x"></i>
+														</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item-->
+                                    <div class="dropdown-item notification-item py-3 text-wrap border-bottom" id="notification-3">
+                                        <div class="d-flex">
+                                            <div class="me-2 position-relative flex-shrink-0">
+                                                <img src="assets/img/doctors/doctor-02.jpg" class="avatar-md rounded-circle" alt="">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-medium text-dark">Emily</p>
+                                                <p class="mb-1 text-wrap">
+                                                    booked an appointment with <span class="fw-medium text-dark">Dr. Patel</span> for <span class="fw-medium text-dark">April 15</span>
+                                                </p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fs-12"><i class="ti ti-clock me-1"></i>15 min ago</span>
+                                                    <div class="notification-action d-flex align-items-center float-end gap-2">
+                                                        <a href="javascript:void(0);" class="notification-read rounded-circle bg-danger" data-bs-toggle="tooltip" title="" data-bs-original-title="Make as Read" aria-label="Make as Read"></a>
+                                                        <button class="btn rounded-circle p-0" data-dismissible="#notification-3">
+															<i class="ti ti-x"></i>
+														</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item-->
+                                    <div class="dropdown-item notification-item py-3 text-wrap" id="notification-4">
+                                        <div class="d-flex">
+                                            <div class="me-2 position-relative flex-shrink-0">
+                                                <img src="assets/img/doctors/doctor-07.jpg" class="avatar-md rounded-circle" alt="">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="mb-0 fw-medium text-dark">Amelia</p>
+                                                <p class="mb-1 text-wrap">
+                                                    completed the <span class="fw-medium text-dark">pre-visit</span> health questionnaire.
+                                                </p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fs-12"><i class="ti ti-clock me-1"></i>20 min ago</span>
+                                                    <div class="notification-action d-flex align-items-center float-end gap-2">
+                                                        <a href="javascript:void(0);" class="notification-read rounded-circle bg-danger" data-bs-toggle="tooltip" title="" data-bs-original-title="Make as Read" aria-label="Make as Read"></a>
+                                                        <button class="btn rounded-circle p-0" data-dismissible="#notification-4">
+															<i class="ti ti-x"></i>
+														</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- View All-->
+                                <div class="p-2 rounded-bottom border-top text-center">
+                                    <a href="notifications.html" class="text-center text-decoration-underline fs-14 mb-0">
+										View All Notifications
+									</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Switch User -->
+                    <div class="header-item">
+                        <div class="dropdown me-2">
+                            <a href="#" class="btn topbar-link"><i class="ti ti-replace-user"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="dropdown profile-dropdown d-flex align-items-center justify-content-center">
+                        <a href="javascript:void(0);" class="topbar-link dropdown-toggle drop-arrow-none position-relative" data-bs-toggle="dropdown" data-bs-offset="0,22" aria-haspopup="false" aria-expanded="false">
+                            <div class="d-flex gap-2 align-items-center">
+                                <img src="assets/img/users/user-01.jpg" width="32" class="rounded-circle d-flex" alt="user-image">
+                                <!-- <span class="online text-success"><i class="ti ti-circle-filled d-flex bg-white rounded-circle border border-1 border-white"></i></span> -->
+                                <span>Mr.Axar <span class="ti ti-chevron-down"></span>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-md p-2">
+
+                            <div class="d-flex align-items-center bg-light rounded-3 p-2 mb-2">
+                                <img src="assets/img/users/avatar-2.jpg" class="rounded-circle" width="42" height="42" alt="">
+                                <div class="ms-2">
+                                    <p class="fw-medium text-dark mb-0">Mr.Axar</p>
+                                    <span class="d-block fs-13">Student</span>
+                                </div>
+                            </div>
+
+                            <!-- Item-->
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="ti ti-user-circle me-1 align-middle"></i>
+                                <span class="align-middle">Profile Settings</span>
+                            </a>
+
+                            <!-- Item-->
+                            <a href="#changePwd" data-bs-toggle="modal" class="dropdown-item">
+                                <i class="ti ti-key me-1 align-middle"></i>
+                                <span class="align-middle">Change Password</span>
+                            </a>
+
+
+                            <!-- Item-->
+                            <!-- <a href="transactions.html" class="dropdown-item">
+                                <i class="ti ti-transition-right me-1 align-middle"></i>
+                                <span class="align-middle">Transactions</span>
+                            </a> -->
+
+
+
+                            <!-- Item-->
+                            <div class="pt-2 mt-2 border-top">
+                                <a href="login.html" class="dropdown-item text-danger">
+                                    <i class="ti ti-logout me-1 fs-17 align-middle"></i>
+                                    <span class="align-middle">Log Out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+        <!-- Topbar End -->
+
+    <div class="modal fade" id="searchModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0 shadow-none">
+                <div class="px-3 py-2 bg-white rounded-pill d-flex align-items-center">
+                    <i class="ti ti-search fs-22 me-2 text-primary"></i>
+                    <input type="search" class="form-control border-0 outline-0 shadow-none" placeholder="Search">
+                    <button type="button" class="btn p-0 ms-2" data-bs-dismiss="modal">
+						<i class="ti ti-x fs-22"></i>
+					</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePwd">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Sidenav Menu Start -->
+        <div class="sidebar" id="sidebar">
+
+            <!-- Start Logo -->
+            <div class="sidebar-logo">
+                <div>
+                    <!-- Logo Normal -->
+                    <a href="index.html" class="logo logo-normal">
+                        <img src="assets/img/logo.svg" alt="Logo">
+                    </a>
+
+                    <!-- Logo Small -->
+                    <a href="index.html" class="logo-small">
+                        <img src="assets/img/logo-small.svg" alt="Logo">
+                    </a>
+
+                    <!-- Logo Dark -->
+                    <a href="index.html" class="dark-logo">
+                        <img src="assets/img/logo-white.svg" alt="Logo">
+                    </a>
+                </div>
+                <button class="sidenav-toggle-btn btn border-0 p-0 active" id="toggle_btn">
+                        <i class="ti ti-arrow-left text-body"></i>
+                    </button>
+
+                <!-- Sidebar Menu Close -->
+                <button class="sidebar-close">
+                        <i class="ti ti-x align-middle"></i>
+                    </button>
+            </div>
+            <!-- End Logo -->
+
+            <!-- Sidenav Menu -->
+            <div class="sidebar-inner" data-simplebar>
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul>
+                        <!-- <li class="menu-title"><span>Main Menu</span></li> -->
+                        <li>
+                            <ul>
+                                <li>
+                                    <a href="index.html">
+                                        <i class="ti ti-dashboard"></i><span>Dashboard</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="profile.html">
+                                        <i class="ti ti-user"></i><span>My Profile</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="fees.html">
+                                        <i class="ti ti-currency-rupee"></i><span>Fees</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="timetable.html">
+                                        <i class="ti ti-calendar"></i><span>Class Timetable</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="lesson-plan.html">
+                                        <i class="ti ti-timeline-event"></i><span>Lession Plan</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="syllabus.html">
+                                        <i class="ti ti-book-2"></i><span>Syllabus Status</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="homework.html">
+                                        <i class="ti ti-book"></i><span>Homework</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="online-exam.html">
+                                        <i class="ti ti-device-laptop"></i><span>Online Exam</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="leave.html">
+                                        <i class="ti ti-calendar-week"></i><span>Apply Leave</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="visitor.html">
+                                        <i class="ti ti-book-download"></i><span>Visitor Book</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-download"></i><span>Download Center</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="content.html">Contents</a></li>
+                                        <li><a href="video.html">Video Tutorial</a></li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    <a href="attendance.html">
+                                        <i class="ti ti-calendar-code"></i><span>Attendance</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-book"></i><span>Examinations</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="exam-schedule.html">Exam Schedule</a></li>
+                                        <li><a href="exam-result.html">Exam Result</a></li>
+                                    </ul>
+                                </li>
+
+
+                                <li>
+                                    <a href="notice.html">
+                                        <i class="ti ti-chalkboard"></i><span>Notice Board</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="review.html">
+                                        <i class="ti ti-stars"></i><span>Teacher Reviews</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-library"></i><span>Library</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="books.html">Books</a></li>
+                                        <li><a href="books-issued.html">Books Issued</a></li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    <a href="route.html">
+                                        <i class="ti ti-route"></i><span>Transport Routes</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="hostel.html">
+                                        <i class="ti ti-home-shield"></i><span>Hostel Rooms</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Sidenav Menu End -->
+
+        <!-- ========================
+			Start Page Content
+		========================= -->
+
+        <div class="page-wrapper">
+
+            <!-- Start Content -->
+            <div class="content pb-0">
+
+                <!-- Page Header -->
+                <div class="d-flex align-items-sm-center justify-content-between flex-wrap gap-2 mb-2">
+                    <div>
+                        <h6 class="fw-bold mb-0">Homework List</h6>
+                    </div>
+
+                    <div class="d-flex gap-1">
+                        <a href="#" class="btn btn-secondary"><i class="ti ti-printer me-1"></i> Print</a>
+                        <a href="daily-assignment.html" class="btn btn-orange">Daily Assignment </a>
+                        <!-- <button class="btn btn-info"><i
+                  class="ti ti-pencil me-1"></i>Edit</button>
+                        <button class="btn btn-danger"><i
+                  class="ti ti-trash me-1"></i>Delete</button>
+                         -->
+                    </div>
+
+                </div>
+                <!-- End Page Header -->
+
+                <!-- start row -->
+
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="card shadow-tbl-outer mb-2">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <input type="text" class="form-control w-25 me-3" placeholder="Search..." />
+                                    <div class="d-flex align-items-center flex-wrap gap-2 flex-shrink-0">
+                                        <ul class="nav nav-pills gap-1">
+                                            <li class="nav-item active">
+                                                <a class="nav-link active" data-bs-toggle="pill" href="#uexam">Upcoming Homework</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" data-bs-toggle="pill" href="#close">Closed Homework</a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-12">
+                        <div class="card shadow-tbl">
+                            <div class="card-body">
+                                <div class="tab-content">
+                                    <!-----System Pane---->
+                                    <div class="tab-pane active" id="system">
+                                        <div class="table-responsive">
+                                            <table class="table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 50px;">#</th>
+                                                        <th>Class</th>
+                                                        <th>Section</th>
+                                                        <th>Subject</th>
+                                                        <th>Homework Date</th>
+                                                        <th>Submission Date</th>
+                                                        <th>Evaluation Date</th>
+                                                        <th>Max Marks</th>
+                                                        <th>Marks Obtained</th>
+                                                        <th>Note</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+
+                                                        <td class="text-center text-danger" colspan="9">
+                                                            No Data
+                                                        </td>
+
+                                                    </tr>
+
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <!-----Student Pane---->
+                                    <div class="tab-pane" id="std">
+                                        <div class="table-responsive">
+                                            <table class="table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th class="text-end">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            Transport
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <div class="form-check form-switch ">
+                                                                <input class="form-check-input float-end" type="checkbox" role="switch" id="switchCheckChecked" checked>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            Transport
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <div class="form-check form-switch ">
+                                                                <input class="form-check-input float-end" type="checkbox" role="switch" id="switchCheckChecked" checked>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <!-----Parent Pane---->
+                                    <div class="tab-pane" id="prt">
+                                        <div class="table-responsive">
+                                            <table class="table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th class="text-end">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            Transport
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <div class="form-check form-switch ">
+                                                                <input class="form-check-input float-end" type="checkbox" role="switch" id="switchCheckChecked" checked>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            Transport
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <div class="form-check form-switch ">
+                                                                <input class="form-check-input float-end" type="checkbox" role="switch" id="switchCheckChecked" checked>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+                            <!-- end card-body -->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+
+                </div>
+                <!-- end row -->
+
+            </div>
+            <!-- End Content -->
+
+            <!-- Footer Start -->
+            <div class="footer text-center bg-white p-2 border-top position-sticky bottom-0">
+                <p class="text-dark mb-0">2026 &copy; All right reserved Shivkarma Infotech Solutions.</p>
+            </div>
+            <!-- Footer End -->
+
+        </div>
+
+        <!-- ========================
+			End Page Content
+		========================= -->
+
+    </div>
+    <div class="modal fade" id="changePwd">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header justify-content-between">
+                    <h5 class="modal-title" id="examModalLabel">Change Password</h5>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-success" data-bs-dismiss="modal"><i
+                  class="ti ti-cloud me-1"></i> Save</button>
+                        <button class="btn btn-danger" data-bs-dismiss="modal"><i
+                  class="ti ti-x me-1"></i> Close</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-pills gap-2 mb-3">
+                        <li class="nav-item"><a href="#cpwd" class="nav-link active" data-bs-toggle="pill">Change Password</a></li>
+                        <li class="nav-item"><a href="#cuname" class="nav-link" data-bs-toggle="pill">Change Username</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="cpwd">
+                            <div class="mb-3">
+                                <label for="" class="form-label">Current Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label for="" class="form-label">New Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label for="" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="cuname">
+                            <div class="mb-3">
+                                <label for="" class="form-label">Current Username</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label for="" class="form-label">New Username</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label for="" class="form-label">Confirm Username</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- End Wrapper -->
+
+
+
+    <!----Add Modal----->
+    <div class="modal fade" id="examModal" tabindex="-1" aria-labelledby="examModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header justify-content-between">
+                    <h5 class="modal-title" id="examModalLabel">Add Exam</h5>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-success" data-bs-dismiss="modal"><i
+                  class="ti ti-cloud me-1"></i> Save</button>
+                        <button class="btn btn-danger" data-bs-dismiss="modal"><i
+                  class="ti ti-x me-1"></i> Close</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <form class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Class<span class="text-danger">*</span></label>
+                            <select class="form-select form-control">
+                                <option value="">select</option>
+                                <option value="">1st Class</option>
+                                <option value="">2nd Class</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Section<span class="text-danger">*</span></label>
+                            <select class="form-select form-control">
+                                <option value="">select</option>
+                                <option value="">1st Class</option>
+                                <option value="">2nd Class</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Subject Group<span class="text-danger">*</span></label>
+                            <select class="form-select form-control">
+                                <option value="">select</option>
+                                <option value="">1st Class</option>
+                                <option value="">2nd Class</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Subject<span class="text-danger">*</span></label>
+                            <select class="form-select form-control">
+                                <option value="">select</option>
+                                <option value="">1st Class</option>
+                                <option value="">2nd Class</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Homework Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Submission Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <div class="mb-3">
+                                <label class="form-label">Max Marks </label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Attach Document</label>
+                                <input type="file" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">Description<span class="required-star">*</span></label>
+                            <textarea class="form-control" rows="5"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    <!-- jQuery -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap Core JS -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Simplebar JS -->
+    <script src="assets/plugins/simplebar/simplebar.min.js"></script>
+
+    <!-- Chart JS -->
+    <script src="assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="assets/plugins/apexchart/chart-data.js"></script>
+
+    <!-- Daterangepikcer JS -->
+    <script src="assets/js/moment.min.js"></script>
+    <script src="assets/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="assets/js/bootstrap-datetimepicker.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>
